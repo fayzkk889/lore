@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.0-rc.2
+
+- One command, `lore setup`, connects your agents and imports their history.
+- LoRe Studio (`lore ui`), a local page for searching, saving and forgetting.
+- Builds for Linux, macOS and Windows, on x86-64 and ARM64.
+- Recall returns the original messages, grouped by conversation.
+- Dates such as "before today" and "since 1 December" are understood.
+- Optional local semantic search through Ollama (`lore setup --semantic`).
+
 ## v0.10.0-alpha.24 — original-source recall
 
 - Favors original chat turns over copied answers that cite them, including

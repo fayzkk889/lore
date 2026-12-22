@@ -1,19 +1,44 @@
-# Lore
+# LoRe
 
-Lore is local project memory for desktop coding agents. In a new project chat, ask for relevant history; Lore retrieves cited messages from accessible local Codex, Claude Code, and Qwen Code conversations. Connected Codex and Claude Desktop sessions can use the same archive on one Windows PC.
+**Different agents. Same memory.**
 
-## Windows alpha.24
+LoRe gives your coding agents one shared memory, kept on your computer. It reads the sessions that Claude Code, Codex and Qwen Code already save, keeps them in one local archive, and hands the original messages back to whichever agent asks. Any other agent that supports MCP can connect too.
 
-This release is free and closed source. There is no Lore account, hosted memory service, WSL requirement, or shell-script installer.
+No account, no API key and no telemetry.
 
-1. Start in the app you already use: [install the Claude Desktop extension](https://loredev.co/downloads/lore-memory-windows.mcpb), or [add the Windows MCP server](https://loredev.co/downloads/lore-mcp.exe) to a **local Codex task** as a STDIO server named `lore`.
-2. Ask: **“Connect Lore to all my coding apps. Tell me which connected and which need attention.”** Review the settings changes and restart newly connected apps.
-3. In a project chat, ask: **“Read the relevant history through Lore, then continue.”** Check cited source messages before relying on an important answer.
+## Install
 
-See the [setup guide](https://loredev.co/docs), [SHA-256 checksums](https://loredev.co/downloads/checksums.txt), [binary license](https://loredev.co/downloads/LICENSE.txt), and [third-party notices](https://loredev.co/downloads/THIRD_PARTY_NOTICES.txt).
+Linux and macOS:
 
-Automatic backfill covers accessible **local coding-agent** transcripts. A Claude Desktop extension can retrieve the shared archive and save deliberate checkpoints, but installing it does not expose ordinary Claude or ChatGPT cloud chat history. Regular ChatGPT chat does not run this local MCP connection. There is no cross-device sync. Retrieved chat statements are evidence, not proof that an external action happened.
+```sh
+curl -fsSL https://loredev.co/install.sh | bash
+```
 
-Alpha.24 passed fresh-profile tests and live recall checks in Claude Desktop and Codex on one Windows PC. A clean-PC install remains unverified. The binary is unsigned, so Windows may warn or block it; keep protections enabled and [report the exact issue](https://github.com/fayzkk889/lore/issues) with private content redacted.
+Windows, in PowerShell:
 
-Older standalone-agent and WSL files in this repository are historical, not this release. Earlier MIT-licensed source retains its original terms. The current executable uses its bundled Free Binary License.
+```powershell
+irm https://loredev.co/install.ps1 | iex
+```
+
+The installer checks the download's SHA-256, then runs `lore setup`, which connects your agents and imports their history. Restart your agents, open a project and ask one to continue where you left off.
+
+[Step by step install](https://loredev.co/install) · [Docs](https://loredev.co/docs) · [Benchmarks](https://loredev.co/benchmarks) · [Releases](https://github.com/fayzkk889/lore/releases)
+
+## Everyday commands
+
+| Command | What it does |
+|---|---|
+| `lore setup` | Connect your agents and import their history. Safe to run again. |
+| `lore ui` | Open LoRe Studio, a local page to search, save and forget. |
+| `lore recall "<question>"` | Search your history from the terminal. |
+| `lore remember "<fact>"` | Save one fact or decision. |
+| `lore doctor --fix` | Check the archive and repair the index. |
+
+## Good to know
+
+- Windows builds are not code signed and macOS builds are not notarized by Apple. Your system may warn you, and Windows Smart App Control may block LoRe. Keep those protections on. See [verification](docs/DISTRIBUTION-AND-VERIFICATION.md).
+- Web chats on claude.ai and chatgpt.com are not synced. You can [import an export](https://loredev.co/docs#import).
+- Your agent sends recalled messages to its own model provider as part of its prompt. See [privacy](PRIVACY.md).
+- LoRe is free to use and closed source, under the [Free Binary License](LICENSE). Older MIT-licensed versions keep their original terms.
+
+Found a problem? [Open an issue](https://github.com/fayzkk889/lore/issues) without private chats or credentials.

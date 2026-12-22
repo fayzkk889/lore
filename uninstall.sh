@@ -20,13 +20,15 @@ if [ "$SKIP_DISCONNECT" = false ] && [ -x "$INSTALL_DIR/lore" ]; then
 fi
 
 if [ -e "$INSTALL_DIR/lore" ]; then
-    if [ "$INSTALL_DIR" = "/usr/local/bin" ]; then
+    if [ "$INSTALL_DIR" = "/usr/local/bin" ] && [ ! -w "$INSTALL_DIR" ] && [ "$(id -u)" -ne 0 ]; then
         sudo rm -f "$INSTALL_DIR/lore"
     else
         rm -f "$INSTALL_DIR/lore"
     fi
 fi
-rmdir "$INSTALL_DIR" 2>/dev/null || true
+if [ "$INSTALL_DIR" != "/usr/local/bin" ]; then
+    rmdir "$INSTALL_DIR" 2>/dev/null || true
+fi
 
 if [ "$PURGE_DATA" = true ]; then
     rm -rf -- "$DATA_DIR"

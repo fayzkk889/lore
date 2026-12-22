@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 
-VERSION="${LORE_VERSION:-0.10.0-alpha.6}"
+VERSION="${LORE_VERSION:-0.11.0-rc.2}"
 REPO="fayzkk889/lore"
 INSTALL_DIR="${LORE_INSTALL_DIR:-/usr/local/bin}"
 INSTALL_TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/lore-install.XXXXXX")
@@ -58,14 +58,21 @@ case "$VERSION_OUTPUT" in
 esac
 
 echo "Installing to ${INSTALL_DIR}..."
-if [ "$INSTALL_DIR" = "/usr/local/bin" ]; then
-    sudo install -m 0755 "${INSTALL_TMP_DIR}/lore" "${INSTALL_DIR}/lore"
-else
-    mkdir -p "$INSTALL_DIR"
-    install -m 0755 "${INSTALL_TMP_DIR}/lore" "${INSTALL_DIR}/lore"
+# Only the default system folder may need sudo. It does not exist on a new
+# Apple Silicon Mac, so create it.
+SUDO=""
+if [ "$INSTALL_DIR" = "/usr/local/bin" ] && [ ! -w "$INSTALL_DIR" ] && [ "$(id -u)" -ne 0 ]; then
+    SUDO="sudo"
 fi
+$SUDO mkdir -p "$INSTALL_DIR"
+$SUDO install -m 0755 "${INSTALL_TMP_DIR}/lore" "${INSTALL_DIR}/lore"
 
 echo ""
 echo "Lore ${VERSION} installed successfully!"
-echo "Connect memory with: ${INSTALL_DIR}/lore connect"
-echo "No API key is needed for memory. Lore's original coding agent is configured separately."
+if [ "${LORE_NO_SETUP:-0}" != "1" ]; then
+    echo "Running automatic zero-effort setup..."
+    "${INSTALL_DIR}/lore" setup || echo "Tip: run '${INSTALL_DIR}/lore setup' anytime to connect your AI apps."
+else
+    echo "Connect memory anytime with: ${INSTALL_DIR}/lore setup"
+fi
+echo "No API key is needed. Lore runs local-first with zero external inference by default."

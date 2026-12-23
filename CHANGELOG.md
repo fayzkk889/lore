@@ -4,6 +4,8 @@
 
 - Chats from the Continue extension in VS Code belong to the right project. Chats already saved move at the next sync, and forgotten ones stay forgotten.
 - Contains every fix from 0.11.0-rc.4.
+- Tested with real agents on Linux x86-64. LoRe itself was also tested natively on Windows, macOS and ARM64, without real agents.
+- **Downgrade warning:** Rolling back from 0.11.0-rc.5 to 0.11.0-rc.4 can restore Continue VS Code chats that you forgot in 0.11.0-rc.5, because 0.11.0-rc.4 indexes them under a separate project name. Forget them again in 0.11.0-rc.4 or delete the chat in Continue first.
 
 ## v0.11.0-rc.4
 

@@ -55,9 +55,8 @@ Versions are in the [release notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
 
 | System | 0.11.0-rc.5 |
 |---|---|
-| Linux x86-64 | Tested, including install and upgrade |
-| Windows x86-64 | Built, not run for this version |
-| macOS, Linux ARM64, Windows ARM64 | Built, not run |
+| Linux x86-64 | Install, upgrade and recall, with real agents |
+| Windows x86-64 and ARM64, macOS Intel and Apple Silicon, Linux ARM64 | LoRe itself: install, upgrade and recall, run natively with sample chats. Not yet with real agents |
 
 ## Everyday commands
 

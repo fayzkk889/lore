@@ -40,8 +40,11 @@ On rc.5, a decision typed only into Continue's chat in VS Code was found by Code
 the same folder, and not from another folder. Agents marked rc.4 were not run again,
 because the code they use did not change.
 
-The Windows, macOS and ARM64 programs were built from the same source but were not
-run for this release.
+Lore itself, without real agents, also ran natively on GitHub machines: Windows x86-64
+and ARM64, macOS on Intel and Apple Silicon, and Linux ARM64. The exact release files
+passed install, upgrade from rc.4, project separation, forgetting and Studio access
+checks with sample chats. Real agents have not been run with this version on those
+systems, and neither has Windows with Smart App Control on.
 
 ## Known limitations
 

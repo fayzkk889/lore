@@ -41,10 +41,14 @@ Connecting an agent and syncing its chats are separate. A connected agent can re
 
 | Agent | Recall tested with the real agent | Its own chats sync |
 |---|---|---|
-| Claude Code, Codex, Qwen Code, Gemini CLI, Cline CLI, Continue CLI | Yes, on Linux | Yes |
+| Claude Code, Codex, Qwen Code, Gemini CLI | Yes, on Linux | Yes |
+| Cline, in the terminal and in VS Code | Yes, on Linux | Yes |
+| Continue, in the terminal | Yes, on Linux | Yes |
+| Continue, in VS Code | Yes, on Linux | Not in the right project yet, see the [release notes](docs/RELEASE-NOTES-v0.11.0-rc.4.md) |
 | OpenCode | Yes, on Linux | No |
-| Cursor | Connects and lists LoRe's tools. Recall not tested | No |
-| Antigravity, Windsurf, Roo Code, Claude Desktop | Settings only. Not tested with this version | No |
+| Cursor CLI | Connects and lists LoRe's tools. Recall needs an account, not tested | No |
+| Antigravity CLI | Lists LoRe as a server. Recall needs an account, not tested | No |
+| Windsurf, Roo Code, Claude Desktop | Not tested with this version | No |
 | Aider | Not supported, it has no MCP support | No |
 
 ## Which systems were tested

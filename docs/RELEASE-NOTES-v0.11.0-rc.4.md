@@ -55,6 +55,9 @@ The Linux binary is the one in this release.
 | Cline CLI 3.0.77 | Yes | Yes |
 | Continue CLI 1.5.47 | Yes | Yes |
 | OpenCode 2.6.6 | Yes | No |
+| Cline 4.1.30 in VS Code | Yes | Yes |
+| Continue 2.0.0 in VS Code | Yes | Filed under a separate project, see below |
+| Antigravity CLI 1.6.3 | Not tested, needs an account. It lists Lore as a server | No |
 | Cursor CLI 2026.12.15 | Not tested, needs an account. It connects and lists all 21 tools | No |
 | Aider 0.86.2 | No MCP support | No |
 
@@ -66,8 +69,11 @@ run for this release.
 - Lore does not detect or remove passwords and keys. The archive is not encrypted.
 - OpenCode, Cursor, Windsurf, Antigravity, Roo Code and Claude Desktop can use Lore,
   but their own chats are not synced. Aider cannot connect because it has no MCP support.
-- The Cline, Continue and Roo Code editor extensions, Windsurf and Antigravity have
-  not been tested in a running editor.
+- Chats from the Continue extension in VS Code are synced, but under a separate
+  project with the same name, so recall in your folder does not show them. Lore may
+  say that several folders have that name. The Continue command line is not affected.
+- Recall with Windsurf, Roo Code, Antigravity, Cursor and Claude Desktop has not been
+  tested with this version.
 - Agents decide for themselves when to call Lore and can misread what it returns.
   Small local models do so more often. Check the cited message for anything important.
 - Records from older versions that have a project name but no folder appear in the

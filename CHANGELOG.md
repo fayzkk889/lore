@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.0-rc.5
+
+- Chats from the Continue extension in VS Code belong to the right project. Chats already saved move at the next sync, and forgotten ones stay forgotten.
+- Contains every fix from 0.11.0-rc.4.
+
 ## v0.11.0-rc.4
 
 - **Security:** recall and the prompt hook stay in the current project. Before, they could return text from other projects.

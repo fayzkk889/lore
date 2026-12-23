@@ -8,7 +8,7 @@ Recall stays in the project you are in. To look in another project, name it or a
 
 No account, no API key and no telemetry.
 
-> **Using 0.11.0-rc.2 or older? Please upgrade to 0.11.0-rc.4.** Older versions could recall text from other projects, and a website could read LoRe Studio while it was open. Your memories are kept. [Details](docs/RELEASE-NOTES-v0.11.0-rc.4.md)
+> **Using 0.11.0-rc.2 or older? Please upgrade to 0.11.0-rc.5.** Older versions could recall text from other projects, and a website could read LoRe Studio while it was open. Your memories are kept. [Details](docs/RELEASE-NOTES-v0.11.0-rc.4.md)
 
 ## Install
 
@@ -42,9 +42,7 @@ Connecting an agent and syncing its chats are separate. A connected agent can re
 | Agent | Recall tested with the real agent | Its own chats sync |
 |---|---|---|
 | Claude Code, Codex, Qwen Code, Gemini CLI | Yes, on Linux | Yes |
-| Cline, in the terminal and in VS Code | Yes, on Linux | Yes |
-| Continue, in the terminal | Yes, on Linux | Yes |
-| Continue, in VS Code | Yes, on Linux | Not in the right project yet, see the [release notes](docs/RELEASE-NOTES-v0.11.0-rc.4.md) |
+| Cline and Continue, in the terminal and in VS Code | Yes, on Linux | Yes |
 | OpenCode | Yes, on Linux | No |
 | Cursor CLI | Connects and lists LoRe's tools. Recall needs an account, not tested | No |
 | Antigravity CLI | Lists LoRe as a server. Recall needs an account, not tested | No |
@@ -53,7 +51,9 @@ Connecting an agent and syncing its chats are separate. A connected agent can re
 
 ## Which systems were tested
 
-| System | 0.11.0-rc.4 |
+Versions are in the [release notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
+
+| System | 0.11.0-rc.5 |
 |---|---|
 | Linux x86-64 | Tested, including install and upgrade |
 | Windows x86-64 | Built, not run for this version |

@@ -1,6 +1,6 @@
 # Lore privacy policy
 
-Effective: with Lore 0.11.0-rc.4. Last changed December 23, 2026
+Effective: with Lore 0.11.0-rc.4 and later. Last changed December 23, 2026
 
 Lore is local-first software. The Lore memory runtime does not require a Lore
 account, does not contain telemetry, and does not send the local memory archive

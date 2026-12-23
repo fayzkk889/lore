@@ -1,6 +1,6 @@
 # Lore privacy policy
 
-Effective: December 15, 2026
+Effective: with Lore 0.11.0-rc.4. Last changed December 23, 2026
 
 Lore is local-first software. The Lore memory runtime does not require a Lore
 account, does not contain telemetry, and does not send the local memory archive
@@ -9,11 +9,16 @@ to Lore or to a Lore-operated server.
 ## Data Lore reads
 
 When connected, Lore may read local transcripts from supported AI clients stored
-on the same computer according to each adapter's declared capabilities (including
-built-in adapters such as Codex, Claude Code, Qwen Code, Gemini CLI, Cline,
-OpenCode, Continue, and Aider, plus any user-authored declarative adapters under
-`~/.lore/adapters/`). Lore can also read a file or export when the user
-explicitly asks to import it.
+on the same computer: Codex, Claude Code, Qwen Code, Gemini CLI, the Cline CLI
+and Continue, plus any client described by the user in
+`~/.lore/adapters/`. It reads the visible user and assistant messages in them. It
+does this at startup, about once a minute while a connected client is open, and
+before recall. Lore does not read chats from OpenCode, Cursor, Windsurf, Antigravity,
+Roo Code, Aider, Claude Desktop or ChatGPT by itself. It can read a file or export
+when the user explicitly asks to import it.
+
+To add itself, `lore setup` also reads and changes the settings files of the
+clients it finds, after making a backup.
 
 Lore never bypasses client privacy controls or scrapes cloud-only chat histories
 without explicit user export or authorized integration.
@@ -31,6 +36,29 @@ and permanently forget cited conversations. Forgotten automatically discovered
 conversations are recorded as tombstones and suppressed during later
 synchronization unless the user explicitly restores them. Deleting or forgetting
 records also prunes their hashes from the local `.vec-index` cache.
+
+## Which project a memory can appear in
+
+Recall stays inside the project you are in. This holds for every way of reading
+memory: the MCP tools, the automatic prompt hook, `lore recall`, `lore memory`,
+Lore Studio and the browser extension.
+
+- A project is one exact folder. Agents share memory when they work in the same
+  folder.
+- Nothing found means nothing found. Lore does not look in other projects
+  instead, and a ticket ID does not change that.
+- To read another project, ask for it by name: `project` in the MCP tools,
+  `--project` in the terminal, or the project list in Studio. If several folders
+  have that name, Lore lists them and asks for a `workspace_id`.
+- To search everything, use `all_projects` or `--all-projects`. The prompt hook
+  cannot do either.
+- If Lore cannot tell which project a client is in, it searches only records that
+  were saved without a project, and says so.
+- Records from older versions that have a project name but no folder are shown in
+  the folder with that name, unless several folders share it.
+
+Projects are separated to keep unrelated work apart. This is not access control:
+any program running as the same user can read the archive file.
 
 ## Network activity and optional model assistance
 
@@ -52,23 +80,33 @@ Optional model-assisted capabilities are strictly opt-in:
 The installer downloads release files and SHA-256 checksums from GitHub. An MCP
 client connected to Lore may send retrieved context excerpts to its configured
 model provider as part of that client's normal operation, governed by that
-provider's privacy policy.
+provider's privacy policy. In Claude Code and Codex, a prompt hook can add
+relevant excerpts from the current project to a prompt without being asked.
+
+Lore Studio (`lore ui`) is a page served by Lore on `127.0.0.1` while it runs. It
+answers only the browser tab that Lore opened, using a key made for that run, and
+refuses requests from other websites. The key is passed on the browser's command
+line, so another user of the same computer who can list running programs could
+see it until Studio is closed.
 
 ## Data sharing and sale
 
 Lore does not operate a memory backend, collect the local archive, sell user
 data, or share the local archive with advertisers.
 
-## Security, redaction limits, and deletion
+## Security, secrets, and deletion
 
 Lore uses restrictive local file permissions where the operating system supports
 them, enforces symlink/path containment on local file operations, and wraps
 retrieved conversation text as untrusted historical evidence to mitigate indirect
 prompt injection.
 
-Pattern-based secret redaction is provided as a defense-in-depth convenience
-filter; it is **not** a complete mathematical privacy guarantee against arbitrary
-unstructured secrets or proprietary text.
+Lore does not look for or remove secrets in what it stores or recalls. A password
+or key that appears in a chat is kept as written and can be recalled into another
+agent. If that happens, forget the conversation and change the password or key.
+The archive is not encrypted.
+Pattern-based redaction applies only to text sent to an optional remote embedding
+server, and it is not a guarantee.
 
 Deleting Lore's local data directory (`~/.lore`) removes its archive, WAL, and
 caches from that computer. Source transcripts managed by external AI clients must

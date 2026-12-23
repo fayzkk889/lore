@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.11.0-rc.4
+
+- **Security:** recall and the prompt hook stay in the current project. Before, they could return text from other projects.
+- **Security:** a website can no longer read LoRe Studio while it is open.
+- To search elsewhere, name the project or ask for all projects.
+- Continue, OpenCode, Antigravity and Roo Code use the settings files they really read. Gemini CLI and Cline chats are matched to their project.
+- Setup starts the LoRe server and reads settings back before it reports an agent.
+- Recalled messages show the time to the second. A damaged archive is reported as unreadable.
+- Corrected: LoRe does not filter secrets.
+
+0.11.0-rc.3 was a private test version.
+
 ## v0.11.0-rc.2
 
 - One command, `lore setup`, connects your agents and imports their history.

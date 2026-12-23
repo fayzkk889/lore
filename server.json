@@ -8,12 +8,12 @@
     "url": "https://github.com/fayzkk889/lore",
     "source": "github"
   },
-  "version": "0.11.0-rc.2",
+  "version": "0.11.0-rc.4",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/fayzkk889/lore/releases/download/v0.11.0-rc.2/lore-memory-windows.mcpb",
-      "fileSha256": "4478e4ec2a413a2ae6156398c1be098933c9c480b1a1004a4981e444003faa5e",
+      "identifier": "https://github.com/fayzkk889/lore/releases/download/v0.11.0-rc.4/lore-memory-windows.mcpb",
+      "fileSha256": "5457db29e737d9a58abcdc2387af2ff29c68a2dd4ab2679d1657e63db2863815",
       "transport": {
         "type": "stdio"
       }

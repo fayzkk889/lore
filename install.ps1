@@ -1,5 +1,5 @@
 param(
-    [string]$Version = $(if ($env:LORE_VERSION) { $env:LORE_VERSION } else { "0.11.0-rc.5" }),
+    [string]$Version = $(if ($env:LORE_VERSION) { $env:LORE_VERSION } else { "0.11.0-rc.6" }),
     [string]$InstallDir = $(if ($env:LORE_INSTALL_DIR) { $env:LORE_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "lore" }),
     [switch]$NoPath,
     [switch]$NoSetup,

@@ -8,7 +8,7 @@ Recall stays in the project you are in. To look in another project, name it or a
 
 No account, no API key and no telemetry.
 
-> **Using 0.11.0-rc.2 or older? Please upgrade to 0.11.0-rc.5.** Older versions could recall text from other projects, and a website could read LoRe Studio while it was open. Your memories are kept. [Details](docs/RELEASE-NOTES-v0.11.0-rc.4.md)
+> **Using an older version? Please upgrade to 0.11.0-rc.6.** Setup in earlier versions could stop Codex from starting and could remove a security wrapper around LoRe. [Details](docs/RELEASE-NOTES-v0.11.0-rc.6.md). Versions up to 0.11.0-rc.2 also have [two security problems](docs/RELEASE-NOTES-v0.11.0-rc.4.md). Your memories are kept.
 
 ## Install
 
@@ -51,11 +51,11 @@ Connecting an agent and syncing its chats are separate. A connected agent can re
 
 ## Which systems were tested
 
-Versions are in the [release notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
+Real agents last answered from LoRe with 0.11.0-rc.4 and 0.11.0-rc.5. Recall has not changed since. Versions are in the [0.11.0-rc.5 notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
 
-| System | 0.11.0-rc.5 |
+| System | 0.11.0-rc.6 |
 |---|---|
-| Linux x86-64 | Install, upgrade and recall, with real agents |
+| Linux x86-64 | LoRe itself: install, upgrade and recall with sample chats. Six real agents loaded the settings it writes |
 | Windows x86-64 and ARM64, macOS Intel and Apple Silicon, Linux ARM64 | LoRe itself: install, upgrade and recall, run natively with sample chats. Not yet with real agents |
 
 ## Everyday commands

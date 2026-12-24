@@ -1,6 +1,6 @@
 # Lore privacy policy
 
-Effective: with Lore 0.11.0-rc.4 and later. Last changed December 23, 2026
+Effective: with Lore 0.11.0-rc.4 and later. Last changed December 24, 2026
 
 Lore is local-first software. The Lore memory runtime does not require a Lore
 account, does not contain telemetry, and does not send the local memory archive
@@ -18,7 +18,11 @@ Roo Code, Aider, Claude Desktop or ChatGPT by itself. It can read a file or expo
 when the user explicitly asks to import it.
 
 To add itself, `lore setup` also reads and changes the settings files of the
-clients it finds, after making a backup.
+clients it finds. It keeps the last two versions of each file it changed beside that
+file (`.lore-backup-latest` and `.lore-backup-previous`). These backups stay on your
+computer and can hold keys or tokens that were in the settings. Lore does not remove
+them when you disconnect or uninstall. Versions before 0.11.0-rc.6 made a new backup
+for every change; Lore leaves those files in place too.
 
 Lore never bypasses client privacy controls or scrapes cloud-only chat histories
 without explicit user export or authorized integration.

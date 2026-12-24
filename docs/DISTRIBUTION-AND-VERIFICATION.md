@@ -20,7 +20,7 @@ Every release includes:
 
 ### Inspectable Install (Recommended for Security-Conscious Users)
 ```bash
-VERSION="0.11.0-rc.5"
+VERSION="0.11.0-rc.6"
 ARCH="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
 BASE="https://github.com/fayzkk889/lore/releases/download/v${VERSION}"
 
@@ -67,7 +67,7 @@ Since Homebrew 6, installing by this full name trusts only this formula, not the
 
 ### Option C: Inspectable GitHub Release Tarball
 ```bash
-VERSION="0.11.0-rc.5"
+VERSION="0.11.0-rc.6"
 ARCH="$(uname -m | sed 's/x86_64/amd64/')"
 BASE="https://github.com/fayzkk889/lore/releases/download/v${VERSION}"
 
@@ -93,7 +93,7 @@ Windows programs are not code signed:
 
 ### Inspectable Install (PowerShell)
 ```powershell
-$Version = "0.11.0-rc.5"
+$Version = "0.11.0-rc.6"
 $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
 $Base = "https://github.com/fayzkk889/lore/releases/download/v$Version"
 $Zip = "lore_${Version}_windows_${Arch}.zip"

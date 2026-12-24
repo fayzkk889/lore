@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.0-rc.6
+
+- Setup no longer writes a Codex settings file that Codex cannot read, and repairs files damaged at a leftover LoRe marker.
+- Security wrappers, your own options, disabled entries, a chosen memory location and read-only files are kept.
+- Nothing is saved until the whole change is checked. If a step fails, every file is put back.
+- LoRe keeps two backups of each settings file it changes. It never deletes backups from older versions. They can hold keys.
+- Saved memories are counted correctly, and an agent whose settings start a missing program is no longer shown as connected.
+- **Going back to 0.11.0-rc.5** brings these problems back.
+
 ## v0.11.0-rc.5
 
 - Chats from the Continue extension in VS Code belong to the right project. Chats already saved move at the next sync, and forgotten ones stay forgotten.

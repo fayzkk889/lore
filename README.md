@@ -45,18 +45,19 @@ Connecting an agent and syncing its chats are separate. A connected agent can re
 | Cline and Continue, in the terminal and in VS Code | Yes, on Linux | Yes |
 | OpenCode | Yes, on Linux | No |
 | Cursor CLI | Connects and lists LoRe's tools. Recall needs an account, not tested | No |
-| Antigravity CLI | Lists LoRe as a server. Recall needs an account, not tested | No |
+| Antigravity CLI | Yes, on Windows | No |
 | Windsurf, Roo Code, Claude Desktop | Not tested with this version | No |
 | Aider | Not supported, it has no MCP support | No |
 
 ## Which systems were tested
 
-Real agents last answered from LoRe with 0.11.0-rc.4 and 0.11.0-rc.5. Recall has not changed since. Versions are in the [0.11.0-rc.5 notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
+With 0.11.0-rc.6 on Windows, Claude Code recalled its own earlier decisions in a new session, and Antigravity recalled them from Claude Code's chat. Both cited the original messages and found nothing from an unrelated project. The other agents last answered from LoRe on Linux with 0.11.0-rc.4 and 0.11.0-rc.5. Recall has not changed since. Versions are in the [0.11.0-rc.5 notes](docs/RELEASE-NOTES-v0.11.0-rc.5.md).
 
 | System | 0.11.0-rc.6 |
 |---|---|
 | Linux x86-64 | LoRe itself: install, upgrade and recall with sample chats. Six real agents loaded the settings it writes |
-| Windows x86-64 and ARM64, macOS Intel and Apple Silicon, Linux ARM64 | LoRe itself: install, upgrade and recall, run natively with sample chats. Not yet with real agents |
+| Windows x86-64 | LoRe itself, run natively with sample chats. Real Claude Code and Antigravity on one Windows 11 PC, with a signed copy of the same program |
+| Windows ARM64, macOS Intel and Apple Silicon, Linux ARM64 | LoRe itself: install, upgrade and recall, run natively with sample chats. Not yet with real agents |
 
 ## Everyday commands
 
@@ -71,6 +72,7 @@ Real agents last answered from LoRe with 0.11.0-rc.4 and 0.11.0-rc.5. Recall has
 ## Good to know
 
 - Windows builds are not code signed and macOS builds are not notarized by Apple. Your system may warn you, and Windows Smart App Control may block LoRe. Keep those protections on. See [verification](docs/DISTRIBUTION-AND-VERIFICATION.md).
+- Recall can take several seconds on a very large archive. With about 1,060 conversations, one PC took 8 to 21 seconds.
 - LoRe does not find or remove passwords and keys in your chats, and the archive is not encrypted.
 - Web chats on claude.ai and chatgpt.com are not synced. You can [import an export](https://loredev.co/docs#import).
 - Your agent sends recalled messages to its own model provider as part of its prompt. See [privacy](PRIVACY.md).

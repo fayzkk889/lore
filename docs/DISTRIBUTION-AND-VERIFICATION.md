@@ -59,10 +59,12 @@ curl -fsSL https://loredev.co/install.sh | bash
 ```
 The installer checks the archive's SHA-256 and runs the program once before installing it. Files downloaded with `curl` do not get the browser quarantine flag, so Gatekeeper does not normally check them. That is not a substitute for notarization.
 
-### Option B: Homebrew (once the tap is published)
+### Option B: Homebrew
 ```bash
 brew install fayzkk889/tap/lore
+lore setup
 ```
+To upgrade, run `brew upgrade lore`, then `lore setup` again. Your agents run the copy that setup puts in `~/.lore/bin`.
 Since Homebrew 6, installing by this full name trusts only this formula, not the whole tap. Homebrew checks the archive's SHA-256. The program inside is still not Apple-notarized.
 
 ### Option C: Inspectable GitHub Release Tarball
@@ -77,6 +79,7 @@ grep "lore_${VERSION}_darwin_${ARCH}.tar.gz" checksums.txt | shasum -a 256 -c -
 
 tar -xzf "lore_${VERSION}_darwin_${ARCH}.tar.gz"
 ./lore --version
+./lore setup
 ```
 If macOS quarantined a browser-downloaded archive, review the verified SHA-256 first, then allow the single binary through **System Settings → Privacy & Security → Open Anyway** (never disable Gatekeeper globally).
 
@@ -85,7 +88,7 @@ If macOS quarantined a browser-downloaded archive, review the verified SHA-256 f
 ## 3. Windows (x64 & ARM64)
 
 ### Signing
-Windows programs are not code signed:
+The Windows downloads on GitHub are not code signed:
 - Windows SmartScreen may show an "Unknown publisher" warning on unsigned executables.
 - **Smart App Control** blocks unsigned programs that Microsoft does not recognise yet. [Microsoft offers no exception for a single app](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions), so on those PCs Lore needs a signed build.
 - Managed devices enforcing **Windows Application Control (WDAC)** block unsigned executables by policy.
